@@ -1,1190 +1,735 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Koduru Madhan Kumar Reddy - Full Stack Developer specializing in Angular and Java. View my portfolio, projects, and technical expertise.">
-    <meta name="keywords" content="Full Stack Developer, Angular, Java, Spring Boot, Oracle Database, TypeScript">
-    <title>Madhan Kumar Reddy - Full Stack Developer Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #007bff;
-            --secondary: #6c757d;
-            --success: #28a745;
-            --dark: #343a40;
-            --light: #f8f9fa;
-            --white: #ffffff;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            color: #333;
-            scroll-behavior: smooth;
-        }
-
-        /* Navigation */
-        nav {
-            background: var(--white);
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-        }
-
-        nav .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--dark);
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 8rem 2rem 4rem;
-            text-align: center;
-            margin-top: 60px;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            animation: fadeInUp 1s ease;
-        }
-
-        .hero p {
-            font-size: 1.5rem;
-            margin-bottom: 2rem;
-            animation: fadeInUp 1s ease 0.2s;
-            animation-fill-mode: both;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 0.75rem 2rem;
-            background: var(--white);
-            color: var(--primary);
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: 600;
-            transition: transform 0.3s;
-            margin: 0.5rem;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--white);
-            color: var(--white);
-        }
-
-        /* Sections */
-        section {
-            padding: 4rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        h2 {
-            font-size: 2.5rem;
-            margin-bottom: 2rem;
-            text-align: center;
-            color: var(--dark);
-        }
-
-        /* About Section */
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about-image {
-            width: 200px;
-            height: 200px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
-            color: white;
-            margin: 0 auto;
-        }
-
-        /* Skills Section */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .skill-category h3 {
-            margin-bottom: 1rem;
-            color: var(--primary);
-        }
-
-        .skill-item {
-            margin-bottom: 1rem;
-        }
-
-        .skill-bar {
-            background: #e9ecef;
-            height: 10px;
-            border-radius: 5px;
-            overflow: hidden;
-        }
-
-        .skill-progress {
-            background: var(--primary);
-            height: 100%;
-            border-radius: 5px;
-            transition: width 2s ease;
-        }
-
-        /* Projects Section */
-        .projects {
-            background: var(--light);
-        }
-
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-        }
-
-        /* Image Carousel */
-        .carousel-container {
-            position: relative;
-            width: 100%;
-            height: 300px;
-            overflow: hidden;
-            background: #f0f0f0;
-        }
-
-        .carousel-track {
-            display: flex;
-            transition: transform 0.3s ease;
-            height: 100%;
-        }
-
-        .carousel-slide {
-            min-width: 100%;
-            height: 100%;
-            position: relative;
-        }
-
-        .carousel-slide img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .project-placeholder {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .project-placeholder i {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-        }
-
-        /* Carousel Controls */
-        .carousel-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(0, 0, 0, 0.5);
-            color: white;
-            border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.3s;
-            z-index: 2;
-        }
-
-        .carousel-btn:hover {
-            background: rgba(0, 0, 0, 0.8);
-        }
-
-        .carousel-btn.prev {
-            left: 10px;
-        }
-
-        .carousel-btn.next {
-            right: 10px;
-        }
-
-        /* Carousel Indicators */
-        .carousel-indicators {
-            position: absolute;
-            bottom: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 5px;
-            z-index: 2;
-        }
-
-        .indicator {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.5);
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        .indicator.active {
-            background: white;
-        }
-
-        /* Image Thumbnails */
-        .image-thumbnails {
-            display: flex;
-            gap: 10px;
-            padding: 10px;
-            background: #f8f9fa;
-            overflow-x: auto;
-        }
-
-        .thumbnail {
-            min-width: 60px;
-            height: 60px;
-            border-radius: 5px;
-            overflow: hidden;
-            cursor: pointer;
-            border: 2px solid transparent;
-            transition: border-color 0.3s;
-        }
-
-        .thumbnail:hover,
-        .thumbnail.active {
-            border-color: var(--primary);
-        }
-
-        .thumbnail img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .project-content {
-            padding: 2rem;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin: 1rem 0;
-        }
-
-        .tech-tag {
-            background: var(--primary);
-            color: white;
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-            font-size: 0.875rem;
-        }
-
-        .project-buttons {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1.5rem;
-        }
-
-        .project-buttons .btn {
-            font-size: 0.9rem;
-            padding: 0.5rem 1.5rem;
-        }
-
-        /* Certifications Section */
-        .certifications {
-            background: var(--white);
-        }
-
-        .cert-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-            margin: 0 auto;
-        }
-
-        /* Responsive adjustments for cert-grid */
-        @media (max-width: 768px) {
-            .cert-grid {
-                grid-template-columns: 1fr;
-                /* Single column on mobile */
-                gap: 1.5rem;
-            }
-        }
-
-        @media (min-width: 769px) {
-            .cert-grid {
-                grid-template-columns: repeat(2, 1fr);
-                /* Maintain 2 columns on tablet and desktop */
-            }
-        }
-
-        .cert-card {
-            background: var(--light);
-            border-radius: 10px;
-            padding: 1.5rem;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s;
-        }
-
-        .cert-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .cert-image {
-            width: 100%;
-            height: 400px;
-            background: white;
-            border-radius: 8px;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .cert-image img {
-            width: 100%;
-            height: 100%;
-        }
-
-        .cert-placeholder {
-            text-align: center;
-            color: #999;
-        }
-
-        .cert-icon {
-            font-size: 3rem;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        /* Timeline */
-        .timeline {
-            position: relative;
-            padding: 2rem 0;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: var(--primary);
-            transform: translateX(-50%);
-        }
-
-        .timeline-item {
-            position: relative;
-            padding: 1rem 0;
-            width: 50%;
-            text-align: right;
-            padding-right: 3rem;
-        }
-
-        .timeline-item:nth-child(even) {
-            margin-left: 50%;
-            text-align: left;
-            padding-left: 3rem;
-            padding-right: 0;
-        }
-
-        .timeline-dot {
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            background: var(--primary);
-            border-radius: 50%;
-            top: 1.5rem;
-            right: -10px;
-        }
-
-        .timeline-item:nth-child(even) .timeline-dot {
-            left: -10px;
-            right: auto;
-        }
-
-        /* Contact */
-        .contact {
-            background: var(--dark);
-            color: white;
-            text-align: center;
-        }
-
-        .contact h2 {
-            color: white;
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .contact-links a {
-            color: white;
-            font-size: 2rem;
-            transition: transform 0.3s;
-        }
-
-        .contact-links a:hover {
-            transform: scale(1.2);
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-            }
-
-            .project-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .timeline-item,
-            .timeline-item:nth-child(even) {
-                width: 100%;
-                padding-left: 3rem;
-                text-align: left;
-                margin-left: 0;
-            }
-
-            .timeline::before {
-                left: 20px;
-            }
-
-            .timeline-dot {
-                left: 10px !important;
-                right: auto !important;
-            }
-
-            .project-buttons {
-                flex-direction: column;
-            }
-
-            .project-buttons .btn {
-                width: 100%;
-                text-align: center;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Koduru Madhan Kumar Reddy — Full Stack Engineer specializing in Angular and Java at Dedalus Healthcare. Oracle Certified Java SE 11 Developer.">
+<title>Madhan Kumar Reddy — Full Stack Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0c0c0e;
+  --ink2:#1a1a20;
+  --ink3:#24242c;
+  --surface:#f5f3ef;
+  --surface2:#eceae4;
+  --line:#d8d4cc;
+  --lime:#c8f135;
+  --lime-dk:#a8cc1a;
+  --text:#0c0c0e;
+  --muted:#6b6860;
+  --white:#ffffff;
+  --font-d:'Cabinet Grotesk',sans-serif;
+  --font-s:'Instrument Serif',serif;
+  --font-m:'Geist Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-d);background:var(--surface);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* CURSOR */
+.cursor{width:10px;height:10px;background:var(--lime);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;mix-blend-mode:multiply;transition:transform 0.1s}
+.cursor-ring{width:36px;height:36px;border:1.5px solid var(--ink);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:width 0.2s,height 0.2s,opacity 0.2s}
+@media(hover:none){.cursor,.cursor-ring{display:none}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;background:rgba(245,243,239,0.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-logo{font-weight:900;font-size:1.05rem;letter-spacing:-0.03em;color:var(--ink);text-decoration:none}
+.nav-logo span{color:var(--lime-dk)}
+.nav-links{display:flex;list-style:none;gap:2rem}
+.nav-links a{text-decoration:none;font-size:0.85rem;font-weight:600;color:var(--muted);transition:color 0.2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{display:inline-flex;align-items:center;gap:0.4rem;padding:0.5rem 1.2rem;background:var(--ink);color:var(--lime);font-size:0.82rem;font-weight:700;letter-spacing:0.02em;border-radius:100px;text-decoration:none;transition:all 0.2s}
+.nav-cta:hover{background:var(--ink2);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:all 0.3s}
+.mob-menu{display:none;position:fixed;inset:0;background:var(--surface);z-index:199;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem}
+.mob-menu.open{display:flex}
+.mob-menu a{font-size:2.2rem;font-weight:900;color:var(--ink);text-decoration:none;letter-spacing:-0.04em;transition:color 0.2s}
+.mob-menu a:hover{color:var(--lime-dk)}
+.mob-close{position:absolute;top:1.5rem;right:2rem;font-size:1.5rem;cursor:pointer;background:none;border:none;color:var(--ink)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-rows:1fr auto;padding:9rem 3rem 0;position:relative;overflow:hidden}
+.hero-bg-txt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:clamp(7rem,17vw,20rem);font-weight:900;color:transparent;-webkit-text-stroke:1px var(--line);white-space:nowrap;pointer-events:none;user-select:none;letter-spacing:-0.05em;z-index:0}
+.hero-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end}
+.hero-tag{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
+.hero-tag::before{content:'';width:24px;height:1px;background:var(--muted);display:block}
+.hero h1{font-size:clamp(3rem,6.5vw,5.5rem);font-weight:900;line-height:1.0;letter-spacing:-0.04em;margin-bottom:1.5rem}
+.hero h1 em{font-style:italic;font-family:var(--font-s);color:var(--muted)}
+.hero-desc{font-size:1rem;color:var(--muted);max-width:440px;margin-bottom:2.5rem;line-height:1.8}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-dark{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 2rem;background:var(--ink);color:var(--white);font-size:0.9rem;font-weight:700;border-radius:8px;text-decoration:none;border:2px solid var(--ink);transition:all 0.2s}
+.btn-dark:hover{background:var(--ink2);transform:translateY(-2px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 2rem;background:transparent;color:var(--ink);font-size:0.9rem;font-weight:700;border-radius:8px;text-decoration:none;border:2px solid var(--ink);transition:all 0.2s}
+.btn-ghost:hover{background:var(--surface2);transform:translateY(-2px)}
+.hero-right{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:1rem;gap:1.5rem}
+.pill-row{display:flex;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.5rem}
+.pill{display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 0.9rem;background:var(--white);border:1px solid var(--line);border-radius:100px;font-size:0.78rem;font-weight:600;color:var(--ink);transition:all 0.15s;white-space:nowrap}
+.pill:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pill i{color:var(--lime-dk);font-size:0.72rem}
+.pill.hl{background:var(--lime);border-color:var(--lime-dk)}
+.hero-award{display:flex;align-items:center;gap:0.85rem;background:var(--ink);color:var(--white);padding:1.1rem 1.5rem;border-radius:14px;width:fit-content}
+.award-ico{font-size:1.5rem}
+.award-title{font-size:0.85rem;font-weight:700}
+.award-sub{font-size:0.75rem;color:rgba(255,255,255,0.5);margin-top:0.1rem}
+.hero-scroll{max-width:1200px;margin:0 auto;width:100%;display:flex;align-items:center;gap:1rem;padding:2rem 0 2.5rem;position:relative;z-index:1}
+.scroll-line{flex:1;height:1px;background:var(--line)}
+.scroll-txt{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+
+/* SECTIONS */
+.sec{padding:6rem 3rem}
+.sec-inner{max-width:1200px;margin:0 auto}
+.sec-hdr{display:flex;align-items:baseline;gap:1.5rem;margin-bottom:3.5rem}
+.sec-num{font-family:var(--font-m);font-size:0.78rem;color:var(--muted);flex-shrink:0}
+.sec-title{font-size:clamp(2rem,4vw,3rem);font-weight:900;letter-spacing:-0.04em;line-height:1.1}
+.sec-title em{font-family:var(--font-s);font-style:italic;font-weight:400;color:var(--muted)}
+.sec-line{flex:1;height:1px;background:var(--line);align-self:center}
+
+/* ABOUT */
+.about-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:4rem;align-items:start}
+.about-card{background:var(--ink);color:var(--white);border-radius:20px;padding:2.5rem;position:sticky;top:7rem}
+.about-initials{width:64px;height:64px;background:var(--lime);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;color:var(--ink);margin-bottom:1.5rem;letter-spacing:-0.03em}
+.about-card h3{font-size:1.4rem;font-weight:900;letter-spacing:-0.03em;margin-bottom:0.2rem}
+.about-card .role{font-size:0.82rem;color:rgba(255,255,255,0.45);margin-bottom:1.75rem}
+.meta-row{display:flex;align-items:flex-start;gap:0.7rem;margin-bottom:0.9rem;font-size:0.83rem}
+.meta-row i{color:var(--lime);width:13px;margin-top:0.2rem;flex-shrink:0}
+.meta-row span{color:rgba(255,255,255,0.65);line-height:1.5}
+.about-div{height:1px;background:rgba(255,255,255,0.08);margin:1.5rem 0}
+.award-strip{display:flex;align-items:center;gap:0.75rem;background:rgba(200,241,53,0.1);border:1px solid rgba(200,241,53,0.25);border-radius:10px;padding:0.9rem 1rem}
+.award-strip i{color:var(--lime);font-size:1rem;flex-shrink:0}
+.award-strip-t{font-size:0.82rem;font-weight:700;color:var(--lime);line-height:1.3}
+.award-strip-s{font-size:0.74rem;color:rgba(255,255,255,0.4);margin-top:0.1rem}
+.about-text p{font-size:0.975rem;color:var(--muted);margin-bottom:1.2rem;line-height:1.8}
+.about-text p strong{color:var(--ink);font-weight:700}
+.key-facts{margin-top:2rem;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;gap:1px;background:var(--line)}
+.fact-row{display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.25rem;background:var(--white);transition:background 0.15s}
+.fact-row:hover{background:var(--surface2)}
+.fact-ico{width:36px;height:36px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:0.85rem;color:var(--ink);flex-shrink:0;margin-top:0.1rem}
+.fact-label{font-size:0.83rem;font-weight:700;color:var(--ink);margin-bottom:0.15rem}
+.fact-val{font-size:0.78rem;color:var(--muted);line-height:1.5}
+
+/* SKILLS */
+#skills{background:var(--ink)}
+#skills .sec-title{color:var(--white)}
+#skills .sec-title em{color:rgba(255,255,255,0.3)}
+#skills .sec-num{color:rgba(255,255,255,0.2)}
+#skills .sec-line{background:rgba(255,255,255,0.07)}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.05);border-radius:20px;overflow:hidden}
+.sk-block{background:var(--ink);padding:2.25rem;transition:background 0.2s}
+.sk-block:hover{background:var(--ink2)}
+.sk-hdr{display:flex;align-items:center;gap:0.85rem;margin-bottom:1.4rem}
+.sk-ico{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:0.95rem;flex-shrink:0}
+.ico-lime{background:rgba(200,241,53,0.12);color:var(--lime)}
+.ico-blue{background:rgba(96,165,250,0.12);color:#60a5fa}
+.ico-ora{background:rgba(251,146,60,0.12);color:#fb923c}
+.ico-pur{background:rgba(167,139,250,0.12);color:#a78bfa}
+.ico-red{background:rgba(248,113,113,0.12);color:#f87171}
+.ico-yel{background:rgba(250,204,21,0.12);color:#facc15}
+.sk-hdr h3{font-size:0.92rem;font-weight:700;color:var(--white);letter-spacing:-0.01em}
+.chip-wrap{display:flex;flex-wrap:wrap;gap:0.4rem}
+.chip{padding:0.28rem 0.65rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:5px;font-size:0.76rem;font-weight:600;color:rgba(255,255,255,0.55);transition:all 0.15s;cursor:default}
+.chip:hover{background:rgba(200,241,53,0.1);border-color:rgba(200,241,53,0.3);color:var(--lime)}
+.chip.pro{background:rgba(200,241,53,0.09);border-color:rgba(200,241,53,0.22);color:var(--lime)}
+.skills-note{text-align:center;font-size:0.75rem;color:rgba(255,255,255,0.22);margin-top:1.5rem;font-family:var(--font-m);letter-spacing:0.03em}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.proj-card{background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform 0.25s,border-color 0.25s,box-shadow 0.25s}
+.proj-card:hover{transform:translateY(-6px);border-color:var(--ink);box-shadow:0 20px 60px rgba(12,12,14,0.1)}
+.carousel-container{position:relative;width:100%;height:260px;overflow:hidden;background:var(--surface2)}
+.carousel-track{display:flex;transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);height:100%}
+.carousel-slide{min-width:100%;height:100%;position:relative}
+.carousel-slide img{width:100%;height:100%;object-fit:cover}
+.proj-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;background:var(--surface2);color:var(--muted)}
+.proj-placeholder i{font-size:2.5rem;color:var(--ink);opacity:0.2}
+.proj-placeholder p{font-size:0.78rem;opacity:0.5}
+.carousel-btn{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:rgba(245,243,239,0.9);border:1px solid var(--line);color:var(--ink);font-size:0.75rem;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;transition:background 0.2s}
+.carousel-btn:hover{background:var(--white)}
+.carousel-btn.prev{left:10px}.carousel-btn.next{right:10px}
+.carousel-indicators{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:2}
+.indicator{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.5);cursor:pointer;transition:all 0.2s}
+.indicator.active{background:var(--ink);width:18px;border-radius:3px}
+.image-thumbnails{display:flex;gap:6px;padding:8px;background:var(--surface2);overflow-x:auto}
+.thumbnail{min-width:52px;height:52px;border-radius:6px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:border-color 0.2s;flex-shrink:0}
+.thumbnail:hover,.thumbnail.active{border-color:var(--ink)}
+.thumbnail img{width:100%;height:100%;object-fit:cover}
+.proj-body{padding:1.75rem}
+.proj-body h3{font-size:1.1rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:0.4rem}
+.proj-body .pdesc{font-size:0.86rem;color:var(--muted);line-height:1.7;margin-bottom:1rem}
+.proj-body h4{font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);margin:0.9rem 0 0.45rem}
+.proj-body ul{padding-left:1.1rem;font-size:0.82rem;color:var(--muted)}
+.proj-body ul li{margin-bottom:0.3rem;line-height:1.6}
+.proj-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin:0.9rem 0 0.5rem}
+.pt{padding:0.2rem 0.6rem;background:var(--surface2);border:1px solid var(--line);border-radius:5px;font-size:0.74rem;font-weight:600;color:var(--ink)}
+.proj-note{background:var(--surface);border-left:2px solid var(--ink);padding:0.65rem 0.9rem;border-radius:0 6px 6px 0;font-size:0.78rem;color:var(--muted);margin-top:0.75rem;line-height:1.6}
+.proj-note a{color:var(--ink);font-weight:600}
+.proj-btns{display:flex;gap:0.6rem;margin-top:1rem}
+.btn-sm{display:inline-flex;align-items:center;gap:0.4rem;padding:0.5rem 1.1rem;border-radius:7px;font-size:0.8rem;font-weight:700;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent;transition:all 0.15s}
+.btn-sm:hover{background:var(--ink);color:var(--white)}
+
+/* CERTIFICATIONS */
+#certifications{background:var(--surface2)}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.cert-card{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform 0.2s,border-color 0.2s,box-shadow 0.2s}
+.cert-card:hover{transform:translateY(-4px);border-color:var(--ink);box-shadow:0 12px 40px rgba(12,12,14,0.07)}
+.cert-img{height:240px;background:var(--surface2);display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.cert-img img{width:100%;height:100%;object-fit:contain}
+.cert-ph{text-align:center;color:var(--muted)}
+.cert-ph i{font-size:2.5rem;color:var(--ink);opacity:0.18;display:block;margin-bottom:0.5rem}
+.cert-ph span{font-size:0.78rem}
+.cert-body{padding:1.1rem 1.2rem}
+.cert-body h3{font-size:0.92rem;font-weight:800;letter-spacing:-0.01em;margin-bottom:0.2rem}
+.cert-body .csub{font-size:0.79rem;color:var(--muted);margin-bottom:0.2rem}
+.cert-body .corg{font-size:0.73rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em}
+
+/* EXPERIENCE */
+.exp-layout{display:flex;flex-direction:column}
+.exp-item{display:grid;grid-template-columns:180px 1fr;gap:0 3rem;padding:3rem 0;border-bottom:1px solid var(--line)}
+.exp-item:last-child{border-bottom:none}
+.exp-meta{}
+.exp-period{font-family:var(--font-m);font-size:0.76rem;color:var(--muted);line-height:1.6}
+.exp-company{font-size:0.84rem;font-weight:700;color:var(--ink);margin-top:0.3rem}
+.exp-loc{font-size:0.74rem;color:var(--muted);margin-top:0.1rem}
+.exp-role{font-size:1.2rem;font-weight:900;letter-spacing:-0.03em;margin-bottom:0.35rem;display:block}
+.exp-badge{display:inline-flex;align-items:center;gap:0.3rem;background:rgba(200,241,53,0.2);border:1px solid rgba(168,204,26,0.35);border-radius:100px;padding:0.18rem 0.65rem;font-size:0.7rem;font-weight:700;color:var(--lime-dk);letter-spacing:0.03em;text-transform:uppercase;margin-bottom:1rem;margin-left:0.6rem;vertical-align:middle}
+.exp-awd{display:inline-flex;align-items:center;gap:0.45rem;background:var(--ink);color:var(--lime);border-radius:8px;padding:0.45rem 0.85rem;font-size:0.76rem;font-weight:700;margin-bottom:1rem}
+.exp-list{list-style:none;display:flex;flex-direction:column;gap:0.55rem}
+.exp-list li{display:flex;align-items:flex-start;gap:0.55rem;font-size:0.86rem;color:var(--muted);line-height:1.65}
+.exp-list li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--ink);margin-top:0.58rem;flex-shrink:0}
+.exp-list li strong{color:var(--ink);font-weight:700}
+
+/* CONTACT */
+#contact{background:var(--ink)}
+.contact-inner{max-width:760px;margin:0 auto;text-align:center}
+#contact .sec-title{color:var(--white)}
+#contact .sec-title em{color:rgba(255,255,255,0.3)}
+.contact-sub{font-size:1rem;color:rgba(255,255,255,0.4);margin-bottom:3rem;line-height:1.7}
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:3rem}
+.clink{display:flex;align-items:center;gap:1rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:1.2rem 1.5rem;text-decoration:none;color:var(--white);transition:all 0.2s}
+.clink:hover{background:rgba(200,241,53,0.08);border-color:rgba(200,241,53,0.25);transform:translateY(-2px)}
+.clink-ico{width:38px;height:38px;border-radius:9px;background:rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:center;font-size:0.95rem;flex-shrink:0;color:var(--lime)}
+.clink-lbl{font-size:0.72rem;color:rgba(255,255,255,0.35);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.15rem}
+.clink-val{font-size:0.84rem;font-weight:600}
+.footer-bar{border-top:1px solid rgba(255,255,255,0.06);padding-top:2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-bar span{font-size:0.76rem;color:rgba(255,255,255,0.2)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.hero-tag{animation:fadeUp 0.7s ease both}
+.hero h1{animation:fadeUp 0.7s ease 0.1s both}
+.hero-desc{animation:fadeUp 0.7s ease 0.2s both}
+.hero-btns{animation:fadeUp 0.7s ease 0.3s both}
+.hero-right{animation:fadeUp 0.7s ease 0.4s both}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .skills-grid{grid-template-columns:1fr}
+  .exp-item{grid-template-columns:140px 1fr;gap:0 2rem}
+  .cert-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:860px){
+  nav{padding:1rem 1.5rem}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .hero{padding:7.5rem 1.5rem 0}
+  .hero-inner{grid-template-columns:1fr;gap:2.5rem}
+  .hero h1{font-size:clamp(2.6rem,10vw,4rem)}
+  .hero-right{order:-1}
+  .sec{padding:4rem 1.5rem}
+  .about-layout{grid-template-columns:1fr;gap:2.5rem}
+  .about-card{position:static}
+  .proj-grid{grid-template-columns:1fr}
+  .exp-item{grid-template-columns:1fr;gap:0.4rem}
+  .exp-meta{display:flex;gap:1rem;flex-wrap:wrap;align-items:baseline;margin-bottom:0.6rem}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-bar{flex-direction:column;align-items:center;text-align:center}
+}
+@media(max-width:600px){
+  .hero-btns{flex-direction:column}
+  .btn-dark,.btn-ghost{width:100%;justify-content:center}
+  .cert-grid{grid-template-columns:1fr}
+  .hero h1{font-size:2.4rem}
+  .sec-hdr{flex-wrap:wrap}
+  .sec-line{display:none}
+}
+</style>
 </head>
-
 <body>
-    <!-- Navigation -->
-    <nav>
-        <div class="container">
-            <div class="logo">
-                <h3>Madhan Kumar Reddy</h3>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#certifications">Certifications</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <h1>Hi, I'm Madhan Kumar Reddy</h1>
-        <p>Full-Stack Developer | Angular & Java Specialist</p>
-        <p style="font-size: 1.2rem;">Building scalable web applications that make a difference</p>
-        <div style="margin-top: 2rem;">
-            <a href="#projects" class="btn">View My Work</a>
-            <a href="Koduru_MadhanKumarReddy_Resume.pdf" class="btn btn-outline" download>Download Resume</a>
-        </div>
-        <p style="font-size: 0.9em; color: gray;"><i>Last updated: July, 2025</i></p>
-    </section>
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curR"></div>
 
-    <!-- About Section -->
-    <section id="about">
-        <h2>About Me</h2>
-        <div class="about-content">
-            <div class="about-image">
-                <i class="fas fa-user"></i>
-            </div>
+<nav>
+  <a class="nav-logo" href="#home">MKR<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="Koduru_MadhanKumarReddy_Resume.pdf" class="nav-cta" download><i class="fas fa-download"></i> Resume</a>
+  <button class="hamburger" id="hbg" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" id="mobClose"><i class="fas fa-times"></i></button>
+  <a href="#about" class="ml">About</a>
+  <a href="#skills" class="ml">Skills</a>
+  <a href="#projects" class="ml">Projects</a>
+  <a href="#certifications" class="ml">Certs</a>
+  <a href="#experience" class="ml">Experience</a>
+  <a href="#contact" class="ml">Contact</a>
+  <a href="Koduru_MadhanKumarReddy_Resume.pdf" download class="btn-dark" style="margin-top:1rem"><i class="fas fa-download"></i> Resume</a>
+</div>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-bg-txt">FULL STACK</div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Available for new opportunities</div>
+      <h1>Madhan<br><em>Kumar</em><br>Reddy</h1>
+      <p class="hero-desc">Full Stack Engineer at <strong>Dedalus Healthcare</strong>. I build enterprise healthcare applications with Angular, Java Spring Boot, and Oracle — from API architecture to production deployment.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-dark"><i class="fas fa-code"></i> View Work</a>
+        <a href="#contact" class="btn-ghost"><i class="fas fa-envelope"></i> Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="pill-row">
+        <span class="pill hl"><i class="fas fa-star"></i> Star Performer 2024</span>
+        <span class="pill"><i class="fas fa-certificate"></i> Oracle Certified Java SE 11</span>
+        <span class="pill"><i class="fas fa-hospital"></i> Healthcare Tech</span>
+        <span class="pill"><i class="fas fa-map-marker-alt"></i> Chennai, India</span>
+        <span class="pill"><i class="fas fa-robot"></i> AI-Assisted Dev</span>
+        <span class="pill"><i class="fas fa-shield-alt"></i> Keycloak · OAuth2 · JWT</span>
+        <span class="pill"><i class="fas fa-database"></i> Oracle DB Expert</span>
+        <span class="pill"><i class="fab fa-angular"></i> Angular Expert</span>
+      </div>
+      <div class="hero-award">
+        <div class="award-ico">🏆</div>
+        <div>
+          <div class="award-title">Star Performer Award</div>
+          <div class="award-sub">Promoted to Senior Associate within 2 years · Dedalus Healthcare</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-txt">Scroll to explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="sec">
+  <div class="sec-inner">
+    <div class="sec-hdr reveal">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">About <em>me</em></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="about-layout">
+      <div class="reveal">
+        <div class="about-card">
+          <div class="about-initials">MR</div>
+          <h3>Madhan Kumar Reddy</h3>
+          <div class="role">Software Engineering Senior Associate</div>
+          <div class="meta-row"><i class="fas fa-building"></i><span>Dedalus Healthcare, Chennai</span></div>
+          <div class="meta-row"><i class="fas fa-graduation-cap"></i><span>B.E. Computer Science — Saveetha School of Engineering, 2023</span></div>
+          <div class="meta-row"><i class="fas fa-language"></i><span>English · Telugu · Tamil · Hindi</span></div>
+          <div class="meta-row"><i class="fab fa-github"></i><span>github.com/Madhankumarreddykoduru</span></div>
+          <div class="about-div"></div>
+          <div class="award-strip">
+            <i class="fas fa-trophy"></i>
             <div>
-                <p>Passionate Full-Stack Developer with expertise in Angular and Java Spring Boot. Oracle Certified Java
-                    SE 11 Developer with a proven track record of delivering high-quality applications. Star Performer
-                    Award recipient recognized for exceptional contributions to team success.</p>
-                <br>
-                <h4>Quick Facts:</h4>
-                <ul style="list-style: none; padding-left: 0;">
-                    <li>✓ 2+ years of professional experience</li>
-                    <li>✓ 2 major healthcare/community service applications developed during Training Period</li>
-                    <li>✓ Angular & Java Certified Professional</li>
-                    <li>✓ Star Performer Award Winner</li>
-                </ul>
+              <div class="award-strip-t">Star Performer Award</div>
+              <div class="award-strip-s">December 2024 · Exceptional performance &amp; rapid promotion</div>
             </div>
+          </div>
         </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills">
-        <h2>Technical Skills</h2>
-        <div class="skills-grid">
-            <div class="skill-category">
-                <h3>Frontend Development</h3>
-                <div class="skill-item">
-                    <div style="display: flex; justify-content: space-between;">
-                        <span>Angular</span>
-                        <span>85%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 90%;"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div style="display: flex; justify-content: space-between;">
-                        <span>TypeScript</span>
-                        <span>80%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 90%;"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div style="display: flex; justify-content: space-between;">
-                        <span>JavaScript</span>
-                        <span>80%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 85%;"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div style="display: flex; justify-content: space-between;">
-                        <span>HTML/CSS</span>
-                        <span>80%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 95%;"></div>
-                    </div>
-                </div>
+      </div>
+      <div class="about-text reveal">
+        <p>I'm a results-driven Full Stack Java Developer with <strong>3 years of experience</strong> building enterprise healthcare applications at Dedalus. My work spans the entire stack — from designing normalized database schemas and crafting optimized SQL queries, to building reactive Angular frontends that clinicians rely on daily.</p>
+        <p>I was <strong>promoted to Senior Associate within 2 years</strong> and received the Star Performer Award in December 2024. I've led architecture decisions for major healthcare modules, integrated Keycloak authentication for thousands of healthcare professionals, and maintained zero-defect production releases through disciplined testing practices.</p>
+        <p>I actively use AI coding tools — <strong>Claude AI, GitHub Copilot, Cody AI, Amazon Q, and Kiro</strong> — to accelerate delivery and write better code every day.</p>
+        <div class="key-facts">
+          <div class="fact-row">
+            <div class="fact-ico"><i class="fas fa-network-wired"></i></div>
+            <div>
+              <div class="fact-label">Enterprise Healthcare APIs</div>
+              <div class="fact-val">Patient registration, appointments, medical records — 100,000+ daily requests at 99.9% uptime with sub-500ms response times</div>
             </div>
-
-            <div class="skill-category">
-                <h3>Backend Development</h3>
-                <div class="skill-item">
-                    <div style="display: flex; justify-content: space-between;">
-                        <span>Java</span>
-                        <span>90%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 90%;"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div style="display: flex; justify-content: space-between;">
-                        <span>Spring Boot</span>
-                        <span>90%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 85%;"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div style="display: flex; justify-content: space-between;">
-                        <span>RESTful APIs</span>
-                        <span>90%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 90%;"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div style="display: flex; justify-content: space-between;">
-                        <span>Oracle Database</span>
-                        <span>85%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-progress" style="width: 85%;"></div>
-                    </div>
-                </div>
+          </div>
+          <div class="fact-row">
+            <div class="fact-ico"><i class="fas fa-bolt"></i></div>
+            <div>
+              <div class="fact-label">Database Optimization</div>
+              <div class="fact-val">Reduced query execution time from 2.8s to 450ms — an 84% improvement through strategic indexing and query refactoring</div>
             </div>
+          </div>
+          <div class="fact-row">
+            <div class="fact-ico"><i class="fas fa-shield-alt"></i></div>
+            <div>
+              <div class="fact-label">Keycloak Authentication</div>
+              <div class="fact-val">8 distinct user roles secured for 5,000+ healthcare professionals across doctors, nurses, admins, pharmacists, and more — zero security incidents</div>
+            </div>
+          </div>
+          <div class="fact-row">
+            <div class="fact-ico"><i class="fas fa-code-branch"></i></div>
+            <div>
+              <div class="fact-label">Code Quality</div>
+              <div class="fact-val">250+ pull requests · 85% test coverage · 70% reduction in post-deployment defects · 100% stable production releases</div>
+            </div>
+          </div>
+          <div class="fact-row">
+            <div class="fact-ico"><i class="fab fa-angular"></i></div>
+            <div>
+              <div class="fact-label">Angular Frontend</div>
+              <div class="fact-val">20+ reusable components · 95+ Lighthouse scores · 40% faster page loads · reactive forms and RxJS observables</div>
+            </div>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <h2>Featured Projects</h2>
-        <div class="project-grid">
-            <!-- Project 1: Patient-Doctor Platform -->
-            <div class="project-card">
-                <div class="carousel-container" id="carousel1">
-                    <div class="carousel-track">
-                        <!-- Add your project images here -->
-                        <div class="carousel-slide">
-                            <img src="images/patient-doctor/login.png" alt="Login Screen"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="project-placeholder" style="display:none;">
-                                <i class="fas fa-stethoscope"></i>
-                                <p>Login Screen</p>
-                            </div>
-                        </div>
-                        <div class="carousel-slide">
-                            <img src="images/patient-doctor/dashboard.png" alt="Dashboard"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="project-placeholder" style="display:none;">
-                                <i class="fas fa-chart-line"></i>
-                                <p>Dashboard</p>
-                            </div>
-                        </div>
-                        <div class="carousel-slide">
-                            <img src="images/patient-doctor/appointment.png" alt="Appointment Booking"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="project-placeholder" style="display:none;">
-                                <i class="fas fa-calendar-check"></i>
-                                <p>Appointment Booking</p>
-                            </div>
-                        </div>
-                        <div class="carousel-slide">
-                            <img src="images/patient-doctor/consultation.png" alt="Video Consultation"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="project-placeholder" style="display:none;">
-                                <i class="fas fa-video"></i>
-                                <p>Video Consultation</p>
-                            </div>
-                        </div>
-                    </div>
-                    <button class="carousel-btn prev" onclick="moveCarousel('carousel1', -1)">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <button class="carousel-btn next" onclick="moveCarousel('carousel1', 1)">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                    <div class="carousel-indicators" id="indicators1">
-                        <span class="indicator active" onclick="goToSlide('carousel1', 0)"></span>
-                        <span class="indicator" onclick="goToSlide('carousel1', 1)"></span>
-                        <span class="indicator" onclick="goToSlide('carousel1', 2)"></span>
-                        <span class="indicator" onclick="goToSlide('carousel1', 3)"></span>
-                    </div>
-                </div>
-
-                <!-- Thumbnails -->
-                <div class="image-thumbnails">
-                    <div class="thumbnail active" onclick="goToSlide('carousel1', 0)">
-                        <img src="images/patient-doctor/login.png" alt="Login"
-                            onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:#667eea;display:flex;align-items:center;justify-content:center;color:white;\'>1</div>'">
-                    </div>
-                    <div class="thumbnail" onclick="goToSlide('carousel1', 1)">
-                        <img src="images/patient-doctor/dashboard.png" alt="Dashboard"
-                            onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:#667eea;display:flex;align-items:center;justify-content:center;color:white;\'>2</div>'">
-                    </div>
-                    <div class="thumbnail" onclick="goToSlide('carousel1', 2)">
-                        <img src="images/patient-doctor/appointment.png" alt="Appointment"
-                            onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:#667eea;display:flex;align-items:center;justify-content:center;color:white;\'>3</div>'">
-                    </div>
-                    <div class="thumbnail" onclick="goToSlide('carousel1', 3)">
-                        <img src="images/patient-doctor/consultation.png" alt="Consultation"
-                            onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:#667eea;display:flex;align-items:center;justify-content:center;color:white;\'>4</div>'">
-                    </div>
-                </div>
-
-                <div class="project-content">
-                    <h3>Patient-Doctor Connection Platform</h3>
-                    <p>A comprehensive telemedicine solution connecting patients with healthcare providers for online
-                        consultations.</p>
-
-                    <h4>Key Features:</h4>
-                    <ul>
-                        <li>Appointment scheduling</li>
-                        <li>Doctor consultations</li>
-                        <li>Prescription management</li>
-                        <li>Patient health records</li>
-                    </ul>
-
-                    <div class="project-tech">
-                        <span class="tech-tag">Angular</span>
-                        <span class="tech-tag">Role Based Login</span>
-                        <span class="tech-tag">Nginx</span>
-                    </div>
-
-                    <h4>Source Code:</h4>
-                    <p><b>Note:</b> This project is currently in private Repository. To access the source code, please send a mail to <a href="https://mail.google.com/mail/?view=cm&fs=1&to=madhankumarreddy2001@gmail.com" target="_blank">madhankumarreddy2001@gmail.com</a>.</p>
-                    <div class="project-buttons">
-                        <a href="https://github.com/Madhankumarreddykoduru/finalcode" class="btn btn-outline"
-                            style="color: var(--primary); border-color: var(--primary);">GitHub</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 2: Blood Donation System -->
-            <div class="project-card">
-                <div class="carousel-container" id="carousel2">
-                    <div class="carousel-track">
-                        <!-- Add your project images here -->
-                        <div class="carousel-slide">
-                            <img src="images/blood-donation/home.jpg" alt="Home Page"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="project-placeholder" style="display:none;">
-                                <i class="fas fa-tint"></i>
-                                <p>Home Page</p>
-                            </div>
-                        </div>
-                        <div class="carousel-slide">
-                            <img src="images/blood-donation/donor-search.jpg" alt="Donor Search"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="project-placeholder" style="display:none;">
-                                <i class="fas fa-search-location"></i>
-                                <p>Donor Search</p>
-                            </div>
-                        </div>
-                        <div class="carousel-slide">
-                            <img src="images/blood-donation/request-blood.jpg" alt="Blood Request"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="project-placeholder" style="display:none;">
-                                <i class="fas fa-hand-holding-medical"></i>
-                                <p>Blood Request</p>
-                            </div>
-                        </div>
-                        <div class="carousel-slide">
-                            <img src="images/blood-donation/donor-profile.jpg" alt="Donor Profile"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                            <div class="project-placeholder" style="display:none;">
-                                <i class="fas fa-user-circle"></i>
-                                <p>Donor Profile</p>
-                            </div>
-                        </div>
-                    </div>
-                    <button class="carousel-btn prev" onclick="moveCarousel('carousel2', -1)">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <button class="carousel-btn next" onclick="moveCarousel('carousel2', 1)">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                    <div class="carousel-indicators" id="indicators2">
-                        <span class="indicator active" onclick="goToSlide('carousel2', 0)"></span>
-                        <span class="indicator" onclick="goToSlide('carousel2', 1)"></span>
-                        <span class="indicator" onclick="goToSlide('carousel2', 2)"></span>
-                        <span class="indicator" onclick="goToSlide('carousel2', 3)"></span>
-                    </div>
-                </div>
-
-                <!-- Thumbnails -->
-                <div class="image-thumbnails">
-                    <div class="thumbnail active" onclick="goToSlide('carousel2', 0)">
-                        <img src="images/blood-donation/home.jpg" alt="Home"
-                            onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:#764ba2;display:flex;align-items:center;justify-content:center;color:white;\'>1</div>'">
-                    </div>
-                    <div class="thumbnail" onclick="goToSlide('carousel2', 1)">
-                        <img src="images/blood-donation/donor-search.jpg" alt="Search"
-                            onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:#764ba2;display:flex;align-items:center;justify-content:center;color:white;\'>2</div>'">
-                    </div>
-                    <div class="thumbnail" onclick="goToSlide('carousel2', 2)">
-                        <img src="images/blood-donation/request-blood.jpg" alt="Request"
-                            onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:#764ba2;display:flex;align-items:center;justify-content:center;color:white;\'>3</div>'">
-                    </div>
-                    <div class="thumbnail" onclick="goToSlide('carousel2', 3)">
-                        <img src="images/blood-donation/donor-profile.jpg" alt="Profile"
-                            onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:#764ba2;display:flex;align-items:center;justify-content:center;color:white;\'>4</div>'">
-                    </div>
-                </div>
-
-                <div class="project-content">
-                    <h3>Blood Donation Management System</h3>
-                    <p>Community service application connecting blood donors with recipients in need using geolocation
-                        technology.</p>
-
-                    <h4>Key Features:</h4>
-                    <ul>
-                        <li>Collecting Donor Details</li>
-                        <li>Real-time blood request notifications</li>
-                        <li>Donor eligibility Checking</li>
-                        <li>Search Donors</li>
-                    </ul>
-
-                    <div class="project-tech">
-                        <span class="tech-tag">Angular</span>
-                        <span class="tech-tag">TypeScript</span>
-                        <span class="tech-tag">Spring Boot</span>
-                        <span class="tech-tag">GCP</span>
-                        <span class="tech-tag">Oracle DB</span>
-                    </div>
-
-                    <h4>Source Code:</h4>
-                    <p><b>Note:</b> This project is currently in private Repository. To access the source code, please send a mail to <a href="https://mail.google.com/mail/?view=cm&fs=1&to=madhankumarreddy2001@gmail.com" target="_blank">madhankumarreddy2001@gmail.com</a>.</p>
-                    <div class="project-buttons">
-                        <!-- <a href="#" class="btn">Live Demo</a> -->
-                        <a href="https://github.com/Madhankumarreddykoduru/AngularProject_Final" class="btn btn-outline"
-                            style="color: var(--primary); border-color: var(--primary);">GitHub</a>
-                    </div>
-                </div>
-            </div>
+<!-- SKILLS -->
+<section id="skills" class="sec">
+  <div class="sec-inner">
+    <div class="sec-hdr reveal">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Technical <em>skills</em></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="sk-block">
+        <div class="sk-hdr"><div class="sk-ico ico-lime"><i class="fas fa-server"></i></div><h3>Backend Development</h3></div>
+        <div class="chip-wrap">
+          <span class="chip pro">Java SE 11</span><span class="chip pro">Spring Boot</span><span class="chip pro">Hibernate</span><span class="chip pro">JPA</span><span class="chip pro">RESTful APIs</span><span class="chip">Microservices</span><span class="chip">Spring MVC</span><span class="chip">Spring Security</span>
         </div>
-    </section>
-
-    <!-- Certifications Section -->
-    <section id="certifications" class="certifications">
-        <h2>Certifications & Achievements</h2>
-        <div class="cert-grid">
-            <div class="cert-card">
-                <div class="cert-image">
-                    <!-- Replace src with your actual Oracle certification image -->
-                    <img src="images/oracle-java-cert.jpg" alt="Oracle Java Certification"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <div class="cert-placeholder" style="display:none;">
-                        <div class="cert-icon">
-                            <i class="fab fa-java"></i>
-                        </div>
-                        <p>Oracle Certification</p>
-                    </div>
-                </div>
-                <h3>Oracle Certified Professional</h3>
-                <p>Java SE 11 Developer</p>
-                <p class="cert-date">Oracle University</p>
-            </div>
-
-            <div class="cert-card">
-                <div class="cert-image">
-                    <!-- Replace src with your actual Angular certification image -->
-                    <img src="images/angular-cert.jpg" alt="Angular Certification"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <div class="cert-placeholder" style="display:none;">
-                        <div class="cert-icon">
-                            <i class="fab fa-angular"></i>
-                        </div>
-                        <p>Angular Certification</p>
-                    </div>
-                </div>
-                <h3>Angular Certification</h3>
-                <p>External Training Program</p>
-                <p class="cert-date">Company-Sponsored</p>
-            </div>
-
-            <div class="cert-card">
-                <div class="cert-image">
-                    <!-- Replace src with your actual award image -->
-                    <img src="images/star-performer-award.jpg" alt="Star Performer Award"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <div class="cert-placeholder" style="display:none;">
-                        <div class="cert-icon">
-                            <i class="fas fa-trophy"></i>
-                        </div>
-                        <p>Star Performer</p>
-                    </div>
-                </div>
-                <h3>Star Performer Award</h3>
-                <p>Excellence in Performance</p>
-                <p class="cert-date">2024</p>
-            </div>
-
-            <div class="cert-card">
-                <div class="cert-image">
-                    <!-- Replace src with your actual Oracle certification image -->
-                    <img src="images/maven.jpg" alt="Maven Certification"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <div class="cert-placeholder" style="display:none;">
-                        <div class="cert-icon">
-                            <i class="fab fa-java"></i>
-                        </div>
-                        <p>Udemy Maven Certification</p>
-                    </div>
-                </div>
-                <h3>Udemy Certification</h3>
-                <p>Maven Certification</p>
-                <p class="cert-date">Udemy</p>
-            </div>
-
-            <div class="cert-card">
-                <div class="cert-image">
-                    <!-- Replace src with your actual Oracle certification image -->
-                    <img src="images/java-udemy.jpg" alt="java-udemy Certification"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <div class="cert-placeholder" style="display:none;">
-                        <div class="cert-icon">
-                            <i class="fab fa-java"></i>
-                        </div>
-                        <p>Udemy Java17 Certification</p>
-                    </div>
-                </div>
-                <h3>Udemy Certification</h3>
-                <p>Java17 Masterclass Certification</p>
-                <p class="cert-date">Udemy</p>
-            </div>
-            <div class="cert-card">
-                <div class="cert-image">
-                    <!-- Replace src with your actual Oracle certification image -->
-                    <img src="images/Quarkus.jpg" alt="Quarkus Certification"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <div class="cert-placeholder" style="display:none;">
-                        <div class="cert-icon">
-                            <i class="fab fa-java"></i>
-                        </div>
-                        <p>Udemy Quarkus Certification</p>
-                    </div>
-                </div>
-                <h3>Udemy Certification</h3>
-                <p>Quarkus Certification</p>
-                <p class="cert-date">Udemy</p>
-            </div>
+      </div>
+      <div class="sk-block">
+        <div class="sk-hdr"><div class="sk-ico ico-blue"><i class="fas fa-laptop-code"></i></div><h3>Frontend Development</h3></div>
+        <div class="chip-wrap">
+          <span class="chip pro">Angular</span><span class="chip pro">TypeScript</span><span class="chip pro">RxJS</span><span class="chip">Angular Material</span><span class="chip">PrimeNG</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Bootstrap</span><span class="chip">JavaScript</span>
         </div>
-    </section>
-
-    <!-- Experience Timeline -->
-    <section id="experience">
-        <h2>Professional Journey</h2>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <h3>Software Engineer Senior Associate</h3>
-                <p>Full Stack Developer</p>
-                <p style="color: var(--secondary);">July 2025 - Present</p>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <h3>Associate Software Engineer</h3>
-                <p>Full Stack Developer</p>
-                <p style="color: var(--secondary);">Aug 2023 - Jun 2025</p>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <h3>Angular Specialist Intern</h3>
-                <p>Completed with Certification</p>
-                <p style="color: var(--secondary);">Feb 2023 - July 2023</p>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <h3>Bachelor's Degree</h3>
-                <p>Computer Science and Engineering</p>
-                <p style="color: var(--secondary);">Graduated May 2023</p>
-            </div>
+      </div>
+      <div class="sk-block">
+        <div class="sk-hdr"><div class="sk-ico ico-ora"><i class="fas fa-database"></i></div><h3>Database &amp; Architecture</h3></div>
+        <div class="chip-wrap">
+          <span class="chip pro">Oracle Database</span><span class="chip pro">SQL</span><span class="chip pro">Database Design</span><span class="chip pro">ER Diagrams</span><span class="chip">3NF Normalization</span><span class="chip">Query Optimization</span><span class="chip">Indexing</span><span class="chip">Redis</span>
         </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <h2>Let's Connect</h2>
-        <p>I'm always interested in new opportunities and collaborations</p>
-        <div class="contact-links">
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=madhankumarreddy2001@gmail.com" target="_blank" ><i class="fas fa-envelope"></i></a>
-            <a href="tel:+919840795117"><i class="fas fa-phone"></i></a>
-            <a href="https://www.linkedin.com/in/kodurumadhan-kumarreddy-4a4386242" target="_blank"><i class="fab fa-linkedin"></i></a>
-            <a href="https://github.com/Madhankumarreddykoduru" target="_blank"><i class="fab fa-github"></i></a>
+      </div>
+      <div class="sk-block">
+        <div class="sk-hdr"><div class="sk-ico ico-pur"><i class="fas fa-shield-alt"></i></div><h3>Security</h3></div>
+        <div class="chip-wrap">
+          <span class="chip pro">OAuth2</span><span class="chip pro">JWT</span><span class="chip pro">Keycloak</span><span class="chip pro">RBAC</span>
         </div>
-        <p style="margin-top: 2rem;">© 2025 Koduru Madhan Kumar Reddy. All rights reserved.</p>
-    </section>
+      </div>
+      <div class="sk-block">
+        <div class="sk-hdr"><div class="sk-ico ico-red"><i class="fas fa-tools"></i></div><h3>DevOps &amp; Tools</h3></div>
+        <div class="chip-wrap">
+          <span class="chip">Git / GitHub</span><span class="chip">Maven</span><span class="chip">Jenkins</span><span class="chip">Docker</span><span class="chip">Google Cloud Console</span><span class="chip">Nginx</span><span class="chip">JIRA</span><span class="chip">Postman</span><span class="chip">JUnit</span><span class="chip">Mockito</span><span class="chip">Agile / Scrum</span><span class="chip">SLF4J Logging</span>
+        </div>
+      </div>
+      <div class="sk-block">
+        <div class="sk-hdr"><div class="sk-ico ico-yel"><i class="fas fa-robot"></i></div><h3>AI-Assisted Development</h3></div>
+        <div class="chip-wrap">
+          <span class="chip pro">Claude AI</span><span class="chip pro">GitHub Copilot</span><span class="chip">Cody AI</span><span class="chip">Amazon Q</span><span class="chip">Kiro</span>
+        </div>
+      </div>
+    </div>
+    <p class="skills-note reveal">Green-highlighted chips indicate expert-level proficiency</p>
+  </div>
+</section>
 
-    <script>
-        // Carousel functionality
-        const carousels = {};
+<!-- PROJECTS -->
+<section id="projects" class="sec">
+  <div class="sec-inner">
+    <div class="sec-hdr reveal">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Featured <em>projects</em></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="proj-grid">
 
-        // Initialize carousels
-        document.querySelectorAll('.carousel-container').forEach(carousel => {
-            const id = carousel.id;
-            carousels[id] = {
-                currentSlide: 0,
-                totalSlides: carousel.querySelectorAll('.carousel-slide').length
-            };
-        });
+      <div class="proj-card reveal">
+        <div class="carousel-container" id="carousel1">
+          <div class="carousel-track">
+            <div class="carousel-slide"><img src="images/patient-doctor/login.png" alt="Login Screen" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="proj-placeholder" style="display:none;"><i class="fas fa-stethoscope"></i><p>Login Screen</p></div></div>
+            <div class="carousel-slide"><img src="images/patient-doctor/dashboard.png" alt="Dashboard" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="proj-placeholder" style="display:none;"><i class="fas fa-chart-line"></i><p>Dashboard</p></div></div>
+            <div class="carousel-slide"><img src="images/patient-doctor/appointment.png" alt="Appointment" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="proj-placeholder" style="display:none;"><i class="fas fa-calendar-check"></i><p>Appointment Booking</p></div></div>
+            <div class="carousel-slide"><img src="images/patient-doctor/consultation.png" alt="Consultation" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="proj-placeholder" style="display:none;"><i class="fas fa-video"></i><p>Consultation</p></div></div>
+          </div>
+          <button class="carousel-btn prev" onclick="moveCarousel('carousel1',-1)"><i class="fas fa-chevron-left"></i></button>
+          <button class="carousel-btn next" onclick="moveCarousel('carousel1',1)"><i class="fas fa-chevron-right"></i></button>
+          <div class="carousel-indicators"><span class="indicator active" onclick="goToSlide('carousel1',0)"></span><span class="indicator" onclick="goToSlide('carousel1',1)"></span><span class="indicator" onclick="goToSlide('carousel1',2)"></span><span class="indicator" onclick="goToSlide('carousel1',3)"></span></div>
+        </div>
+        <div class="image-thumbnails">
+          <div class="thumbnail active" onclick="goToSlide('carousel1',0)"><img src="images/patient-doctor/login.png" alt="Login" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:#0c0c0e;display:flex;align-items:center;justify-content:center;color:#c8f135;font-size:0.7rem;font-weight:700\'>1</div>'"></div>
+          <div class="thumbnail" onclick="goToSlide('carousel1',1)"><img src="images/patient-doctor/dashboard.png" alt="Dashboard" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:#0c0c0e;display:flex;align-items:center;justify-content:center;color:#c8f135;font-size:0.7rem;font-weight:700\'>2</div>'"></div>
+          <div class="thumbnail" onclick="goToSlide('carousel1',2)"><img src="images/patient-doctor/appointment.png" alt="Appointment" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:#0c0c0e;display:flex;align-items:center;justify-content:center;color:#c8f135;font-size:0.7rem;font-weight:700\'>3</div>'"></div>
+          <div class="thumbnail" onclick="goToSlide('carousel1',3)"><img src="images/patient-doctor/consultation.png" alt="Consultation" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:#0c0c0e;display:flex;align-items:center;justify-content:center;color:#c8f135;font-size:0.7rem;font-weight:700\'>4</div>'"></div>
+        </div>
+        <div class="proj-body">
+          <h3>Patient-Doctor Connection Platform</h3>
+          <p class="pdesc">Full-stack telemedicine application with role-based dashboards, real-time appointment availability, and secure OAuth2 authentication — supporting hundreds of concurrent users.</p>
+          <h4>Key Features</h4>
+          <ul>
+            <li>RESTful API layer with proper HTTP verbs, pagination, filtering, and HATEOAS links</li>
+            <li>Normalized database schema with complex Hibernate entity mappings (OneToMany, ManyToOne, ManyToMany)</li>
+            <li>Real-time appointment availability via RxJS polling with TypeScript interfaces</li>
+            <li>OAuth2/JWT authentication with role-based access for patients, doctors, and administrators</li>
+            <li>Automated email notifications and custom exception mappers for comprehensive error handling</li>
+          </ul>
+          <div class="proj-tags"><span class="pt">Angular</span><span class="pt">Spring Boot</span><span class="pt">Hibernate</span><span class="pt">OAuth2</span><span class="pt">PostgreSQL</span><span class="pt">Nginx</span></div>
+          <div class="proj-note">Private repository — email <a href="https://mail.google.com/mail/?view=cm&fs=1&to=madhankumarreddy2001@gmail.com" target="_blank">madhankumarreddy2001@gmail.com</a> to request access.</div>
+          <div class="proj-btns"><a href="https://github.com/Madhankumarreddykoduru/finalcode" class="btn-sm" target="_blank"><i class="fab fa-github"></i> GitHub</a></div>
+        </div>
+      </div>
 
-        function moveCarousel(carouselId, direction) {
-            const carousel = carousels[carouselId];
-            const container = document.getElementById(carouselId);
-            const track = container.querySelector('.carousel-track');
-            const indicators = container.parentElement.querySelectorAll('.indicator');
-            const thumbnails = container.parentElement.querySelectorAll('.thumbnail');
+      <div class="proj-card reveal">
+        <div class="carousel-container" id="carousel2">
+          <div class="carousel-track">
+            <div class="carousel-slide"><img src="images/blood-donation/home.jpg" alt="Home Page" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="proj-placeholder" style="display:none;"><i class="fas fa-tint"></i><p>Home Page</p></div></div>
+            <div class="carousel-slide"><img src="images/blood-donation/donor-search.jpg" alt="Donor Search" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="proj-placeholder" style="display:none;"><i class="fas fa-search-location"></i><p>Donor Search</p></div></div>
+            <div class="carousel-slide"><img src="images/blood-donation/request-blood.jpg" alt="Blood Request" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="proj-placeholder" style="display:none;"><i class="fas fa-hand-holding-medical"></i><p>Blood Request</p></div></div>
+            <div class="carousel-slide"><img src="images/blood-donation/donor-profile.jpg" alt="Donor Profile" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="proj-placeholder" style="display:none;"><i class="fas fa-user-circle"></i><p>Donor Profile</p></div></div>
+          </div>
+          <button class="carousel-btn prev" onclick="moveCarousel('carousel2',-1)"><i class="fas fa-chevron-left"></i></button>
+          <button class="carousel-btn next" onclick="moveCarousel('carousel2',1)"><i class="fas fa-chevron-right"></i></button>
+          <div class="carousel-indicators"><span class="indicator active" onclick="goToSlide('carousel2',0)"></span><span class="indicator" onclick="goToSlide('carousel2',1)"></span><span class="indicator" onclick="goToSlide('carousel2',2)"></span><span class="indicator" onclick="goToSlide('carousel2',3)"></span></div>
+        </div>
+        <div class="image-thumbnails">
+          <div class="thumbnail active" onclick="goToSlide('carousel2',0)"><img src="images/blood-donation/home.jpg" alt="Home" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:#0c0c0e;display:flex;align-items:center;justify-content:center;color:#c8f135;font-size:0.7rem;font-weight:700\'>1</div>'"></div>
+          <div class="thumbnail" onclick="goToSlide('carousel2',1)"><img src="images/blood-donation/donor-search.jpg" alt="Search" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:#0c0c0e;display:flex;align-items:center;justify-content:center;color:#c8f135;font-size:0.7rem;font-weight:700\'>2</div>'"></div>
+          <div class="thumbnail" onclick="goToSlide('carousel2',2)"><img src="images/blood-donation/request-blood.jpg" alt="Request" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:#0c0c0e;display:flex;align-items:center;justify-content:center;color:#c8f135;font-size:0.7rem;font-weight:700\'>3</div>'"></div>
+          <div class="thumbnail" onclick="goToSlide('carousel2',3)"><img src="images/blood-donation/donor-profile.jpg" alt="Profile" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:#0c0c0e;display:flex;align-items:center;justify-content:center;color:#c8f135;font-size:0.7rem;font-weight:700\'>4</div>'"></div>
+        </div>
+        <div class="proj-body">
+          <h3>Blood Donation Management System</h3>
+          <p class="pdesc">Community service platform connecting blood donors with recipients, built with Angular, Spring Boot, Oracle DB, and deployed on Google Cloud Platform.</p>
+          <h4>Key Features</h4>
+          <ul>
+            <li>Donor registration with eligibility checking and health history tracking</li>
+            <li>Real-time blood request notifications with urgency levels</li>
+            <li>Search donors by blood group, location, and availability status</li>
+            <li>Secure role-based access control for donors and administrators</li>
+          </ul>
+          <div class="proj-tags"><span class="pt">Angular</span><span class="pt">TypeScript</span><span class="pt">Spring Boot</span><span class="pt">Oracle DB</span><span class="pt">GCP</span></div>
+          <div class="proj-note">Private repository — email <a href="https://mail.google.com/mail/?view=cm&fs=1&to=madhankumarreddy2001@gmail.com" target="_blank">madhankumarreddy2001@gmail.com</a> to request access.</div>
+          <div class="proj-btns"><a href="https://github.com/Madhankumarreddykoduru/AngularProject_Final" class="btn-sm" target="_blank"><i class="fab fa-github"></i> GitHub</a></div>
+        </div>
+      </div>
 
-            carousel.currentSlide += direction;
+    </div>
+  </div>
+</section>
 
-            if (carousel.currentSlide < 0) {
-                carousel.currentSlide = carousel.totalSlides - 1;
-            } else if (carousel.currentSlide >= carousel.totalSlides) {
-                carousel.currentSlide = 0;
-            }
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="sec">
+  <div class="sec-inner">
+    <div class="sec-hdr reveal">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Certifications <em>&amp; awards</em></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card reveal">
+        <div class="cert-img"><img src="images/oracle-java-cert.jpg" alt="Oracle Java SE 11" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="cert-ph" style="display:none;"><i class="fab fa-java"></i><span>Oracle Certification</span></div></div>
+        <div class="cert-body"><h3>Oracle Certified Professional</h3><p class="csub">Java SE 11 Developer</p><p class="corg">Oracle Corporation</p></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-img"><img src="images/angular-cert.jpg" alt="Angular Certification" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="cert-ph" style="display:none;"><i class="fab fa-angular"></i><span>Angular Certification</span></div></div>
+        <div class="cert-body"><h3>Mastering Frontend Development</h3><p class="csub">Angular Certification</p><p class="corg">Company-Sponsored External Training</p></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-img"><img src="images/star-performer-award.jpg" alt="Star Performer Award" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="cert-ph" style="display:none;"><i class="fas fa-trophy"></i><span>Star Performer</span></div></div>
+        <div class="cert-body"><h3>Star Performer Award</h3><p class="csub">Excellence in Performance and Rapid Promotion</p><p class="corg">Dedalus Healthcare · December 2024</p></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-img"><img src="images/maven.jpg" alt="Maven" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="cert-ph" style="display:none;"><i class="fas fa-cubes"></i><span>Maven</span></div></div>
+        <div class="cert-body"><h3>Maven Certification</h3><p class="csub">Apache Maven Build Tool</p><p class="corg">Udemy</p></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-img"><img src="images/java-udemy.jpg" alt="Java 17 Masterclass" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="cert-ph" style="display:none;"><i class="fab fa-java"></i><span>Java 17 Masterclass</span></div></div>
+        <div class="cert-body"><h3>Java 17 Masterclass</h3><p class="csub">Complete Java Developer Course</p><p class="corg">Udemy</p></div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-img"><img src="images/Quarkus.jpg" alt="Quarkus" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="cert-ph" style="display:none;"><i class="fas fa-fire"></i><span>Quarkus</span></div></div>
+        <div class="cert-body"><h3>Quarkus Framework</h3><p class="csub">Supersonic Subatomic Java</p><p class="corg">Udemy</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-            updateCarousel(carouselId);
-        }
+<!-- EXPERIENCE -->
+<section id="experience" class="sec">
+  <div class="sec-inner">
+    <div class="sec-hdr reveal">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">Professional <em>journey</em></h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="exp-layout">
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-period">Jul 2025 — Present</div>
+          <div class="exp-company">Dedalus Healthcare</div>
+          <div class="exp-loc">Chennai, India</div>
+        </div>
+        <div class="exp-content">
+          <div style="margin-bottom:1rem">
+            <span class="exp-role">Software Engineering Senior Associate</span>
+            <span class="exp-badge">Current</span>
+          </div>
+          <ul class="exp-list">
+            <li>Architected enterprise RESTful APIs for patient registration, appointment scheduling, and medical records — handling <strong>100,000+ daily requests</strong> with <strong>99.9% uptime</strong> and sub-500ms response times</li>
+            <li>Designed complex database models with <strong>50+ interconnected tables</strong> using ER diagrams and 3NF normalization, with sophisticated Hibernate entity mappings and lazy/eager loading strategies</li>
+            <li>Led technical architecture decisions for major healthcare modules, cutting new developer onboarding time by <strong>40%</strong> through comprehensive documentation</li>
+            <li>Spearheaded Keycloak integration for <strong>8 distinct user roles</strong> — doctors, nurses, admins, lab technicians, pharmacists, billing staff, patients, and auditors — securing access for <strong>5,000+ healthcare professionals</strong> with zero security incidents</li>
+            <li>Contributed <strong>250+ pull requests</strong>; built responsive Angular applications with <strong>20+ reusable components</strong> using reactive forms and RxJS observables</li>
+            <li>Boosted development efficiency by <strong>30%</strong> using AI tools; maintained <strong>100% stable production releases</strong> through 85%+ test coverage and automated CI/CD</li>
+          </ul>
+        </div>
+      </div>
 
-        function goToSlide(carouselId, slideIndex) {
-            carousels[carouselId].currentSlide = slideIndex;
-            updateCarousel(carouselId);
-        }
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-period">Aug 2023 — Jun 2025</div>
+          <div class="exp-company">Dedalus Healthcare</div>
+          <div class="exp-loc">Chennai, India</div>
+        </div>
+        <div class="exp-content">
+          <span class="exp-role">Associate Software Engineer</span>
+          <div class="exp-awd"><i class="fas fa-star"></i> Star Performer Award · December 2024</div>
+          <ul class="exp-list">
+            <li>Developed <strong>15+ RESTful API endpoints</strong> supporting critical healthcare workflows across <strong>15 departments</strong> and <strong>200,000+ patient records</strong></li>
+            <li>Mastered Hibernate ORM with complex entity relationships and second-level cache — reducing database round trips by <strong>45%</strong></li>
+            <li>Optimized <strong>25+ complex SQL queries</strong> through strategic indexing, cutting execution time from 2.8s to 450ms — an <strong>84% improvement</strong></li>
+            <li>Built dynamic Angular interfaces with custom directives, reactive forms, and HTTP interceptors — improving user satisfaction by <strong>40%</strong></li>
+            <li>Achieved <strong>85% code coverage</strong> with JUnit and Mockito, reducing post-deployment defects by <strong>70%</strong></li>
+          </ul>
+        </div>
+      </div>
 
-        function updateCarousel(carouselId) {
-            const carousel = carousels[carouselId];
-            const container = document.getElementById(carouselId);
-            const track = container.querySelector('.carousel-track');
-            const indicators = container.parentElement.querySelectorAll('.indicator');
-            const thumbnails = container.parentElement.querySelectorAll('.thumbnail');
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-period">Feb 2023 — Aug 2023</div>
+          <div class="exp-company">Dedalus Healthcare</div>
+          <div class="exp-loc">Chennai, India</div>
+        </div>
+        <div class="exp-content">
+          <span class="exp-role" style="margin-bottom:1rem;display:block">Software Engineering Intern</span>
+          <ul class="exp-list">
+            <li>Built <strong>18+ reusable Angular components</strong> using smart/dumb patterns and change detection strategies — reducing frontend development time by <strong>35%</strong></li>
+            <li>Implemented responsive, mobile-first interfaces achieving <strong>95+ Lighthouse scores</strong> and improving page load times by <strong>40%</strong></li>
+          </ul>
+        </div>
+      </div>
 
-            // Update track position
-            track.style.transform = `translateX(-${carousel.currentSlide * 100}%)`;
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-period">Aug 2019 — Mar 2023</div>
+          <div class="exp-company">Saveetha School of Engineering</div>
+          <div class="exp-loc">Chennai, India</div>
+        </div>
+        <div class="exp-content">
+          <span class="exp-role">B.E. Computer Science and Engineering</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-            // Update indicators
-            indicators.forEach((indicator, index) => {
-                indicator.classList.toggle('active', index === carousel.currentSlide);
-            });
+<!-- CONTACT -->
+<section id="contact" class="sec">
+  <div class="sec-inner">
+    <div class="contact-inner">
+      <div class="sec-hdr reveal" style="justify-content:center;margin-bottom:1.25rem">
+        <h2 class="sec-title">Let's <em>connect</em></h2>
+      </div>
+      <p class="contact-sub reveal">Open to new opportunities, technical collaborations, and interesting projects. I respond to every message.</p>
+      <div class="contact-grid reveal">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=madhankumarreddy2001@gmail.com" target="_blank" class="clink">
+          <div class="clink-ico"><i class="fas fa-envelope"></i></div>
+          <div><div class="clink-lbl">Email</div><div class="clink-val">madhankumarreddy2001@gmail.com</div></div>
+        </a>
+        <a href="tel:+919840795117" class="clink">
+          <div class="clink-ico"><i class="fas fa-phone"></i></div>
+          <div><div class="clink-lbl">Phone</div><div class="clink-val">+91 9840795117</div></div>
+        </a>
+        <a href="https://www.linkedin.com/in/kodurumadhan-kumarreddy-4a4386242" target="_blank" class="clink">
+          <div class="clink-ico"><i class="fab fa-linkedin"></i></div>
+          <div><div class="clink-lbl">LinkedIn</div><div class="clink-val">kodurumadhan-kumarreddy</div></div>
+        </a>
+        <a href="https://github.com/Madhankumarreddykoduru" target="_blank" class="clink">
+          <div class="clink-ico"><i class="fab fa-github"></i></div>
+          <div><div class="clink-lbl">GitHub</div><div class="clink-val">Madhankumarreddykoduru</div></div>
+        </a>
+      </div>
+      <div class="footer-bar reveal">
+        <span>2025 Koduru Madhan Kumar Reddy</span>
+        <span>Full Stack Engineer · Dedalus Healthcare · Chennai</span>
+        <span>Last updated July 2025</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-            // Update thumbnails
-            thumbnails.forEach((thumbnail, index) => {
-                thumbnail.classList.toggle('active', index === carousel.currentSlide);
-            });
-        }
+<script>
+// Cursor
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.transform=`translate(${mx-5}px,${my-5}px)`;});
+(function animR(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;curR.style.transform=`translate(${rx-18}px,${ry-18}px)`;requestAnimationFrame(animR);})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{curR.style.width='50px';curR.style.height='50px';curR.style.opacity='0.5';});
+  el.addEventListener('mouseleave',()=>{curR.style.width='36px';curR.style.height='36px';curR.style.opacity='1';});
+});
 
-        // Auto-play carousel (optional)
-        function autoPlayCarousel(carouselId, interval = 5000) {
-            setInterval(() => {
-                moveCarousel(carouselId, 1);
-            }, interval);
-        }
+// Mobile menu
+const hbg=document.getElementById('hbg'),mob=document.getElementById('mobMenu'),mClose=document.getElementById('mobClose');
+hbg.addEventListener('click',()=>mob.classList.add('open'));
+mClose.addEventListener('click',()=>mob.classList.remove('open'));
+document.querySelectorAll('.ml').forEach(a=>a.addEventListener('click',()=>mob.classList.remove('open')));
 
-        // Enable auto-play for carousels
-        autoPlayCarousel('carousel1', 5000);
-        autoPlayCarousel('carousel2', 5000);
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){t.scrollIntoView({behavior:'smooth'});}
+    mob.classList.remove('open');
+  });
+});
 
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
+// Scroll reveal
+const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}});},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
 
-        // Animate skills on scroll
-        const observerOptions = {
-            threshold: 0.5,
-            rootMargin: '0px'
-        };
-
-        const observer = new IntersectionObserver(function (entries, observer) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const progressBars = entry.target.querySelectorAll('.skill-progress');
-                    progressBars.forEach(bar => {
-                        const width = bar.style.width;
-                        bar.style.width = '0';
-                        setTimeout(() => {
-                            bar.style.width = width;
-                        }, 200);
-                    });
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        const skillsSection = document.querySelector('#skills');
-        if (skillsSection) {
-            observer.observe(skillsSection);
-        }
-
-        // Add keyboard navigation for carousels
-        document.addEventListener('keydown', (e) => {
-            const activeElement = document.activeElement;
-            const carouselContainer = activeElement.closest('.project-card');
-
-            if (carouselContainer) {
-                const carouselId = carouselContainer.querySelector('.carousel-container').id;
-                if (e.key === 'ArrowLeft') {
-                    moveCarousel(carouselId, -1);
-                } else if (e.key === 'ArrowRight') {
-                    moveCarousel(carouselId, 1);
-                }
-            }
-        });
-    </script>
+// Carousel
+const cars={};
+document.querySelectorAll('.carousel-container').forEach(c=>{cars[c.id]={cur:0,tot:c.querySelectorAll('.carousel-slide').length};});
+function moveCarousel(id,d){const c=cars[id];c.cur+=d;if(c.cur<0)c.cur=c.tot-1;else if(c.cur>=c.tot)c.cur=0;updateCarousel(id);}
+function goToSlide(id,i){cars[id].cur=i;updateCarousel(id);}
+function updateCarousel(id){
+  const c=cars[id],cont=document.getElementById(id),card=cont.closest('.proj-card');
+  cont.querySelector('.carousel-track').style.transform=`translateX(-${c.cur*100}%)`;
+  cont.querySelectorAll('.indicator').forEach((el,i)=>el.classList.toggle('active',i===c.cur));
+  card.querySelectorAll('.thumbnail').forEach((el,i)=>el.classList.toggle('active',i===c.cur));
+}
+setInterval(()=>moveCarousel('carousel1',1),5000);
+setInterval(()=>moveCarousel('carousel2',1),5500);
+</script>
 </body>
-
 </html>
